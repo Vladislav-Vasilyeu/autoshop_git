@@ -5,6 +5,7 @@ import by.ipprpo.autoshop_maven.model.Customer;
 import by.ipprpo.autoshop_maven.model.RepairOrder;
 import by.ipprpo.autoshop_maven.repository.InMemoryRepairRepository;
 import by.ipprpo.autoshop_maven.service.RepairService;
+import java.util.List;
 
 
 public class Main {

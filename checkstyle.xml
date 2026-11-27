@@ -11,17 +11,17 @@
     <module name="TreeWalker">
 
         <!-- Проверка импортов -->
-        <module name="AvoidStarImport"/>
-        <module name="UnusedImports"/>
+        <module name="AvoidStarImport"/> <!--запрещает импорт через * -->
+        <module name="UnusedImports"/> <!--запрещает неиспользуемые импорты -->
 
         <!-- Проверка форматирования -->
-        <module name="NeedBraces"/>
+        <module name="NeedBraces"/> <!--требует фигурные скобки у управляющих конструкций -->
 
         <!-- Проверка имен -->
-        <module name="MethodName"/>
-        <module name="TypeName"/>
-        <module name="ParameterName"/>
-        <module name="LocalVariableName"/>
+        <module name="MethodName"/><!--проверяет имена методов -->
+        <module name="TypeName"/><!--проверяет имена классов -->
+        <module name="ParameterName"/><!--проверяет имена параметров -->
+        <module name="LocalVariableName"/><!--проверяет имена локальных переменных -->
 
     </module>
 
