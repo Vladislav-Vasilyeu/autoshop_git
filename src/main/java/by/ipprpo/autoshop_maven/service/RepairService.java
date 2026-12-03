@@ -5,6 +5,7 @@ import by.ipprpo.autoshop_maven.model.RepairStatus;
 import by.ipprpo.autoshop_maven.repository.RepairRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import by.ipprpo.autoshop_maven.monitoring.ApplicationMetrics;
 
 
 public class RepairService {
@@ -25,17 +26,22 @@ public class RepairService {
 
     public void createOrder(RepairOrder order) {
 
+        ApplicationMetrics.operations.increment();
         logger.info("Начало создания заказа на обслуживание автомобиля");
 
         if (order == null) {
+            ApplicationMetrics.errorOperations.increment();
             logger.warn("Попытка создания заказа с пустыми данными (null)");
             throw new IllegalArgumentException("Заказ не может быть null");
         }
 
         try {
             repository.save(order);
+            ApplicationMetrics.successfulOperations.increment();
+            ApplicationMetrics.repairOrders.increment();
             logger.info("Заказ успешно создан");
         } catch (RuntimeException e) {
+            ApplicationMetrics.errorOperations.increment();
             logger.error("Ошибка при создании заказа", e);
             throw e;
         }

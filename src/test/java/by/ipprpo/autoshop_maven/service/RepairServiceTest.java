@@ -10,6 +10,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import by.ipprpo.autoshop_maven.monitoring.ApplicationMetrics;
 
 class RepairServiceTest {
 
@@ -146,6 +147,89 @@ class RepairServiceTest {
         assertThrows(
                 RuntimeException.class,
                 () -> service.createOrder(createOrder(1))
+        );
+    }
+
+    @Test
+    void shouldIncrementMetricsOnSuccessfulOrder() {
+
+        RepairService service = createService();
+
+        double operationsBefore =
+                ApplicationMetrics.operations.count();
+
+        double successBefore =
+                ApplicationMetrics.successfulOperations.count();
+
+        double errorsBefore =
+                ApplicationMetrics.errorOperations.count();
+
+        double ordersBefore =
+                ApplicationMetrics.repairOrders.count();
+
+        service.createOrder(createOrder(1));
+
+        assertEquals(
+                operationsBefore + 1,
+                ApplicationMetrics.operations.count()
+        );
+
+        assertEquals(
+                successBefore + 1,
+                ApplicationMetrics.successfulOperations.count()
+        );
+
+        assertEquals(
+                errorsBefore,
+                ApplicationMetrics.errorOperations.count()
+        );
+
+        assertEquals(
+                ordersBefore + 1,
+                ApplicationMetrics.repairOrders.count()
+        );
+    }
+
+    @Test
+    void shouldIncrementMetricsOnFailedOrder() {
+
+        RepairService service = createService();
+
+        double operationsBefore =
+                ApplicationMetrics.operations.count();
+
+        double successBefore =
+                ApplicationMetrics.successfulOperations.count();
+
+        double errorsBefore =
+                ApplicationMetrics.errorOperations.count();
+
+        double ordersBefore =
+                ApplicationMetrics.repairOrders.count();
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> service.createOrder(null)
+        );
+
+        assertEquals(
+                operationsBefore + 1,
+                ApplicationMetrics.operations.count()
+        );
+
+        assertEquals(
+                successBefore,
+                ApplicationMetrics.successfulOperations.count()
+        );
+
+        assertEquals(
+                errorsBefore + 1,
+                ApplicationMetrics.errorOperations.count()
+        );
+
+        assertEquals(
+                ordersBefore,
+                ApplicationMetrics.repairOrders.count()
         );
     }
 
