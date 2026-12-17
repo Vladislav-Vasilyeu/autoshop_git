@@ -1,0 +1,9 @@
+{
+  "lab": 8,
+  "build": 4,
+  "url": "http://localhost:8080/job/IPPRPO-LR08/4/",
+  "result": "FAILURE",
+  "previousSHA256": "b4fcf6f8b954929fe40b9824ee5003fd40fdb4ee076ab5c85a2a4780070e4415",
+  "restoredOrRetainedSHA256": "b4fcf6f8b954929fe40b9824ee5003fd40fdb4ee076ab5c85a2a4780070e4415",
+  "kind": "invalid configuration after deployment; rollback"
+}

@@ -1,0 +1,44 @@
+[
+  {
+    "lab": 3,
+    "build": 3,
+    "url": "http://localhost:8080/job/IPPRPO-LR03/3/",
+    "result": "SUCCESS"
+  },
+  {
+    "lab": 4,
+    "build": 4,
+    "url": "http://localhost:8080/job/IPPRPO-LR04/4/",
+    "result": "SUCCESS"
+  },
+  {
+    "lab": 5,
+    "build": 4,
+    "url": "http://localhost:8080/job/IPPRPO-LR05/4/",
+    "result": "SUCCESS"
+  },
+  {
+    "lab": 6,
+    "build": 4,
+    "url": "http://localhost:8080/job/IPPRPO-LR06/4/",
+    "result": "SUCCESS"
+  },
+  {
+    "lab": 7,
+    "build": 3,
+    "url": "http://localhost:8080/job/IPPRPO-LR07/3/",
+    "result": "SUCCESS"
+  },
+  {
+    "lab": 8,
+    "build": 5,
+    "url": "http://localhost:8080/job/IPPRPO-LR08/5/",
+    "result": "SUCCESS"
+  },
+  {
+    "lab": 9,
+    "build": 5,
+    "url": "http://localhost:8080/job/IPPRPO-LR09/5/",
+    "result": "SUCCESS"
+  }
+]

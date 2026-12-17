@@ -53,7 +53,7 @@ public final class MetricsServer {
         server.start();
 
         System.out.println(
-                "Metrics server started: http://localhost:8081/metrics"
+                "Metrics server started: http://localhost:" + server.getAddress().getPort() + "/metrics"
         );
     }
 }

@@ -1,0 +1,27 @@
+{
+  "timestamp": "2026-12-17T19:17:03.517Z",
+  "before": {
+    "application_operations_total": 10,
+    "application_operations_success_total": 6,
+    "application_operations_error_total": 4,
+    "repair_orders_total": 4,
+    "application_errors_total": 5,
+    "notification_errors_total": 1
+  },
+  "after": {
+    "application_operations_total": 40,
+    "application_operations_success_total": 24,
+    "application_operations_error_total": 16,
+    "repair_orders_total": 16,
+    "application_errors_total": 20,
+    "notification_errors_total": 4
+  },
+  "delta": {
+    "application_operations_total": 30,
+    "application_operations_success_total": 18,
+    "application_operations_error_total": 12,
+    "repair_orders_total": 12,
+    "application_errors_total": 15,
+    "notification_errors_total": 3
+  }
+}

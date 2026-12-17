@@ -54,7 +54,7 @@ SIMULATE_BAD_CONFIG проверяет другую точку отказа: п�
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/start-monitoring.ps1
 ```
 
-Скрипт использует установленные в D:\Programs Prometheus и Grafana. Пути можно передать параметрами PrometheusHome и GrafanaHome. Данные и журнал процессов находятся в `%LOCALAPPDATA%\IPPRPO-Monitoring`; путь меняется параметром StateDir. Приложение, Prometheus и отдельная Grafana привязаны к 127.0.0.1, используются порты 18081, 19090 и 13000. Для локального просмотра Dashboard разрешён anonymous Viewer. Одновременно запускать только один такой стенд.
+Скрипт использует установленные в D:\Programs Prometheus и Grafana. Для Grafana 13 при необходимости устанавливает плагин Prometheus 13.3.2 в отдельный каталог стенда; при первом запуске нужен доступ к сети. Готовность подтверждается проверкой endpoint приложения, Prometheus и источника данных Grafana. Пути можно передать параметрами PrometheusHome и GrafanaHome. Данные и журнал процессов находятся в `%LOCALAPPDATA%\IPPRPO-Monitoring`; путь меняется параметром StateDir. Приложение, Prometheus и отдельная Grafana привязаны к 127.0.0.1, используются порты 18081, 19090 и 13000. Для локального просмотра Dashboard разрешён anonymous Viewer. Одновременно запускать только один такой стенд.
 
 - Метрики: http://127.0.0.1:18081/metrics
 - Prometheus: http://127.0.0.1:19090

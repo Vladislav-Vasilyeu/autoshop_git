@@ -26,17 +26,34 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "application_operations_total"
+          "expr": "application_operations_total",
+          "instant": true,
+          "range": false
         }
       ],
       "fieldConfig": {
         "defaults": {
           "min": 0,
-          "unit": "short"
+          "unit": "short",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          }
         },
         "overrides": []
       },
-      "options": {}
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "graphMode": "none",
+        "textMode": "auto",
+        "colorMode": "value"
+      }
     },
     {
       "id": 2,
@@ -55,17 +72,34 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "application_operations_success_total"
+          "expr": "application_operations_success_total",
+          "instant": true,
+          "range": false
         }
       ],
       "fieldConfig": {
         "defaults": {
           "min": 0,
-          "unit": "short"
+          "unit": "short",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "green"
+          }
         },
         "overrides": []
       },
-      "options": {}
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "graphMode": "none",
+        "textMode": "auto",
+        "colorMode": "value"
+      }
     },
     {
       "id": 3,
@@ -84,17 +118,34 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "application_operations_error_total"
+          "expr": "application_operations_error_total",
+          "instant": true,
+          "range": false
         }
       ],
       "fieldConfig": {
         "defaults": {
           "min": 0,
-          "unit": "short"
+          "unit": "short",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "red"
+          }
         },
         "overrides": []
       },
-      "options": {}
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "graphMode": "none",
+        "textMode": "auto",
+        "colorMode": "value"
+      }
     },
     {
       "id": 4,
@@ -113,17 +164,34 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "repair_orders_total"
+          "expr": "repair_orders_total",
+          "instant": true,
+          "range": false
         }
       ],
       "fieldConfig": {
         "defaults": {
           "min": 0,
-          "unit": "short"
+          "unit": "short",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          }
         },
         "overrides": []
       },
-      "options": {}
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "graphMode": "none",
+        "textMode": "auto",
+        "colorMode": "value"
+      }
     },
     {
       "id": 5,
@@ -142,7 +210,9 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "sum(increase(application_operations_total[5m]))"
+          "expr": "sum(increase(application_operations_total[5m]))",
+          "instant": false,
+          "range": true
         }
       ],
       "fieldConfig": {
@@ -171,7 +241,9 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "sum(increase(application_operations_error_total[5m]))"
+          "expr": "sum(increase(application_operations_error_total[5m]))",
+          "instant": false,
+          "range": true
         }
       ],
       "fieldConfig": {
@@ -200,7 +272,9 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "application_errors_total"
+          "expr": "application_errors_total",
+          "instant": false,
+          "range": true
         }
       ],
       "fieldConfig": {
@@ -229,7 +303,9 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "notification_errors_total"
+          "expr": "notification_errors_total",
+          "instant": false,
+          "range": true
         }
       ],
       "fieldConfig": {
@@ -258,7 +334,9 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "rate(application_operation_duration_seconds_sum[5m]) / rate(application_operation_duration_seconds_count[5m])"
+          "expr": "rate(application_operation_duration_seconds_sum[5m]) / rate(application_operation_duration_seconds_count[5m])",
+          "instant": false,
+          "range": true
         }
       ],
       "fieldConfig": {

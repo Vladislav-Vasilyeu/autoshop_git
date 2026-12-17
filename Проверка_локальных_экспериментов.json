@@ -1,0 +1,223 @@
+{
+  "localExperiments": 43,
+  "passed": true,
+  "details": [
+    {
+      "check": "Запуск_dev",
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "check": "Запуск_dev",
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "check": "Запуск_dev",
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "check": "Запуск_dev",
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "check": "Запуск_dev",
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "check": "Запуск_dev",
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "check": "Запуск_dev",
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "check": "Запуск_test",
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "check": "zero_posts",
+      "exitCode": 1,
+      "passed": true
+    },
+    {
+      "check": "text_posts",
+      "exitCode": 1,
+      "passed": true
+    },
+    {
+      "check": "bad_slot",
+      "exitCode": 1,
+      "passed": true
+    },
+    {
+      "check": "missing_slot",
+      "exitCode": 1,
+      "passed": true
+    },
+    {
+      "check": "unknown_env",
+      "exitCode": 1,
+      "passed": true
+    },
+    {
+      "check": "missing_config",
+      "exitCode": 1,
+      "passed": true
+    },
+    {
+      "check": "no_config_path",
+      "exitCode": 1,
+      "passed": true
+    },
+    {
+      "check": "Запуск_dev",
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "check": "Запуск_test",
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "check": "zero_posts",
+      "exitCode": 1,
+      "passed": true
+    },
+    {
+      "check": "text_posts",
+      "exitCode": 1,
+      "passed": true
+    },
+    {
+      "check": "bad_slot",
+      "exitCode": 1,
+      "passed": true
+    },
+    {
+      "check": "missing_slot",
+      "exitCode": 1,
+      "passed": true
+    },
+    {
+      "check": "unknown_env",
+      "exitCode": 1,
+      "passed": true
+    },
+    {
+      "check": "missing_config",
+      "exitCode": 1,
+      "passed": true
+    },
+    {
+      "check": "no_config_path",
+      "exitCode": 1,
+      "passed": true
+    },
+    {
+      "check": "Запуск_dev",
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "check": "Запуск_test",
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "check": "zero_posts",
+      "exitCode": 1,
+      "passed": true
+    },
+    {
+      "check": "text_posts",
+      "exitCode": 1,
+      "passed": true
+    },
+    {
+      "check": "bad_slot",
+      "exitCode": 1,
+      "passed": true
+    },
+    {
+      "check": "missing_slot",
+      "exitCode": 1,
+      "passed": true
+    },
+    {
+      "check": "unknown_env",
+      "exitCode": 1,
+      "passed": true
+    },
+    {
+      "check": "missing_config",
+      "exitCode": 1,
+      "passed": true
+    },
+    {
+      "check": "no_config_path",
+      "exitCode": 1,
+      "passed": true
+    },
+    {
+      "check": "Checkstyle_FAIL",
+      "exitCode": 1,
+      "passed": true
+    },
+    {
+      "check": "Checkstyle_RESTORED",
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "check": "8_Deploy",
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "check": "8_Verify",
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "check": "9_Deploy",
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "check": "Rollback_after_invalid_configuration",
+      "exitCode": 1,
+      "passed": true
+    },
+    {
+      "check": "rollback-restores-distinct-previous-JAR",
+      "passed": true,
+      "previousSHA256": "b4fcf6f8b954929fe40b9824ee5003fd40fdb4ee076ab5c85a2a4780070e4415",
+      "restoredSHA256": "b4fcf6f8b954929fe40b9824ee5003fd40fdb4ee076ab5c85a2a4780070e4415",
+      "candidateSHA256": "e86e58cf2cf71fcee6f423048eea056ac58a81c1f2a54e239a4b0752feea2465"
+    },
+    {
+      "check": "Restored_version_smoke",
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "check": "9_Deploy",
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "check": "9_Verify",
+      "exitCode": 0,
+      "passed": true
+    }
+  ]
+}

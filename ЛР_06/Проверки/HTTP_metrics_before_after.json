@@ -1,0 +1,22 @@
+{
+  "application_operations_total": {
+    "before": 2.0,
+    "after": 4.0,
+    "delta": 2.0
+  },
+  "application_operations_success_total": {
+    "before": 1.0,
+    "after": 2.0,
+    "delta": 1.0
+  },
+  "application_operations_error_total": {
+    "before": 1.0,
+    "after": 2.0,
+    "delta": 1.0
+  },
+  "repair_orders_total": {
+    "before": 1.0,
+    "after": 2.0,
+    "delta": 1.0
+  }
+}
