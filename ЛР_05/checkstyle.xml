@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+
+<!DOCTYPE module PUBLIC
+        "-//Checkstyle//DTD Checkstyle Configuration 1.3//EN"
+        "https://checkstyle.org/dtds/configuration_1_3.dtd">
+
+<module name="Checker">
+
+    <property name="charset" value="UTF-8"/>
+
+    <module name="TreeWalker">
+
+        <!-- Проверка импортов -->
+        <module name="AvoidStarImport"/> <!--запрещает импорт через * -->
+        <module name="UnusedImports"/> <!--запрещает неиспользуемые импорты -->
+
+        <!-- Проверка форматирования -->
+        <module name="NeedBraces"/> <!--требует фигурные скобки у управляющих конструкций -->
+
+        <!-- Проверка имен -->
+        <module name="MethodName"/><!--проверяет имена методов -->
+        <module name="TypeName"/><!--проверяет имена классов -->
+        <module name="ParameterName"/><!--проверяет имена параметров -->
+        <module name="LocalVariableName"/><!--проверяет имена локальных переменных -->
+
+    </module>
+
+</module>

@@ -1,0 +1,10 @@
+target/
+.idea/
+*.iml
+.vscode/
+logs/
+*.log
+config/*.local.properties
+.env
+deployment/
+backup/

@@ -1,0 +1,7 @@
+apiVersion: 1
+providers:
+  - name: Autoshop
+    folder: IPPRPO
+    type: file
+    options:
+      path: DASHBOARD_PATH

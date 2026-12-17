@@ -1,0 +1,2 @@
+Один и тот же JAR для dev/test
+SHA256=ba975e6dd7c7a1040026225a32fdac31b2265788551b9c6dd846c74a4e78bdac

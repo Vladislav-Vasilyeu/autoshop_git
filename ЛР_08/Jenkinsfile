@@ -1,0 +1,52 @@
+def inProject(Closure action) {
+    dir(fileExists('pom.xml') && !fileExists('ЛР_08/pom.xml') ? '.' : 'ЛР_08') { action() }
+}
+
+pipeline {
+    agent any
+    options { skipDefaultCheckout(true); disableConcurrentBuilds() }
+    tools { jdk 'JDK21'; maven 'Maven3.10' }
+    triggers { pollSCM('H/5 * * * *') }
+    parameters {
+        choice(name: 'ENVIRONMENT', choices: ['dev', 'test'], description: 'Окружение приложения')
+        booleanParam(name: 'SIMULATE_BAD_CONFIG', defaultValue: false, description: 'Контролируемая проверка отката')
+    }
+    environment { DEPLOY_DIR = 'C:\JenkinsDeploy\Autoshop-LR08' }
+    stages {
+        stage('Checkout') { steps { checkout scm } }
+        stage('Build') { steps { inProject { bat 'mvn -B clean compile' } } }
+        stage('Static Analysis') { steps { inProject { bat 'mvn -B checkstyle:check' } } }
+        stage('Test') { steps { inProject { bat 'mvn -B test' } } }
+        stage('Package') { steps { inProject { bat 'mvn -B package -DskipTests' } } }
+        stage('Inspect Target') {
+            steps { inProject { bat 'if exist target\\application.jar (dir target) else (exit /b 1)' } }
+        }
+        stage('Deploy') {
+            steps {
+                inProject {
+                    script {
+                        def simulate = params.SIMULATE_BAD_CONFIG ? ' -SimulateBadConfig' : ''
+                        bat 'powershell -NoProfile -ExecutionPolicy Bypass -File scripts/deploy.ps1 -Action Deploy -Environment %ENVIRONMENT% -DeployDir "%DEPLOY_DIR%"' + simulate
+                    }
+                }
+            }
+        }
+        stage('Run and Verify') {
+            steps {
+                inProject {
+                    withCredentials([string(credentialsId: 'autoshop-status-key', variable: 'APP_STATUS_KEY')]) {
+                        bat 'powershell -NoProfile -ExecutionPolicy Bypass -File scripts/deploy.ps1 -Action Verify -Environment %ENVIRONMENT% -DeployDir "%DEPLOY_DIR%"'
+                    }
+                }
+            }
+        }
+    }
+    post {
+        always {
+            inProject { junit allowEmptyResults: true, testResults: 'target/surefire-reports/*.xml' }
+        }
+        success {
+            inProject { archiveArtifacts artifacts: 'target/application.jar', fingerprint: true }
+        }
+    }
+}

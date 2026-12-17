@@ -1,0 +1,40 @@
+def inProject(Closure action) {
+    dir(fileExists('pom.xml') && !fileExists('ЛР_07/pom.xml') ? '.' : 'ЛР_07') { action() }
+}
+
+pipeline {
+    agent any
+    options { skipDefaultCheckout(true); disableConcurrentBuilds() }
+    tools { jdk 'JDK21'; maven 'Maven3.10' }
+    triggers { pollSCM('H/5 * * * *') }
+    parameters {
+        choice(name: 'ENVIRONMENT', choices: ['dev', 'test'], description: 'Окружение приложения')
+    }
+    stages {
+        stage('Checkout') { steps { checkout scm } }
+        stage('Build') { steps { inProject { bat 'mvn -B clean compile' } } }
+        stage('Static Analysis') { steps { inProject { bat 'mvn -B checkstyle:check' } } }
+        stage('Test') { steps { inProject { bat 'mvn -B test' } } }
+        stage('Package') { steps { inProject { bat 'mvn -B package -DskipTests' } } }
+        stage('Inspect Target') {
+            steps { inProject { bat 'if exist target\\application.jar (dir target) else (exit /b 1)' } }
+        }
+        stage('Check Configuration') {
+            steps {
+                inProject {
+                    withCredentials([string(credentialsId: 'autoshop-status-key', variable: 'APP_STATUS_KEY')]) {
+                        bat 'java -Dapp.config=config/%ENVIRONMENT%.properties -jar target/application.jar'
+                    }
+                }
+            }
+        }
+    }
+    post {
+        always {
+            inProject { junit allowEmptyResults: true, testResults: 'target/surefire-reports/*.xml' }
+        }
+        success {
+            inProject { archiveArtifacts artifacts: 'target/application.jar', fingerprint: true }
+        }
+    }
+}
