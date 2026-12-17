@@ -12,7 +12,7 @@ pipeline {
         booleanParam(name: 'SIMULATE_BAD_CONFIG', defaultValue: false, description: 'Контролируемая проверка отката')
         booleanParam(name: 'SIMULATE_TEST_FAILURE', defaultValue: false, description: 'Контролируемый отказ Reliability Testing')
     }
-    environment { DEPLOY_DIR = 'C:/JenkinsDeploy/Autoshop-LR09' }
+    environment { LAB_ENV = "${params.ENVIRONMENT ?: 'dev'}"; DEPLOY_DIR = 'C:/JenkinsDeploy/Autoshop-LR09' }
     stages {
         stage('Checkout') { steps { checkout scm; script { if (fileExists('ЛР_09/pom.xml')) { bat 'powershell -NoProfile -EncodedCommand JABFAHIAcgBvAHIAQQBjAHQAaQBvAG4AUAByAGUAZgBlAHIAZQBuAGMAZQA9ACcAUwB0AG8AcAAnADsAIABOAGUAdwAtAEkAdABlAG0AIAAtAEkAdABlAG0AVAB5AHAAZQAgAEQAaQByAGUAYwB0AG8AcgB5ACAALQBQAGEAdABoACAAJwBfAGwAYQBiAF8AYgB1AGkAbABkACcAIAAtAEYAbwByAGMAZQAgAHwAIABPAHUAdAAtAE4AdQBsAGwAOwAgAEcAZQB0AC0AQwBoAGkAbABkAEkAdABlAG0AIAAtAEwAaQB0AGUAcgBhAGwAUABhAHQAaAAgACcAGwQgBF8AMAA5ACcAIAAtAEYAbwByAGMAZQAgAHwAIABDAG8AcAB5AC0ASQB0AGUAbQAgAC0ARABlAHMAdABpAG4AYQB0AGkAbwBuACAAJwBfAGwAYQBiAF8AYgB1AGkAbABkACcAIAAtAFIAZQBjAHUAcgBzAGUAIAAtAEYAbwByAGMAZQA=' } } } }
         stage('Build') { steps { inProject { bat 'mvn -B clean compile' } } }
@@ -45,7 +45,7 @@ pipeline {
                 inProject {
                     script {
                         def simulate = params.SIMULATE_BAD_CONFIG ? ' -SimulateBadConfig' : ''
-                        bat 'powershell -NoProfile -ExecutionPolicy Bypass -File scripts/deploy.ps1 -Action Deploy -Environment %ENVIRONMENT% -DeployDir "%DEPLOY_DIR%"' + simulate
+                        bat 'powershell -NoProfile -ExecutionPolicy Bypass -File scripts/deploy.ps1 -Action Deploy -Environment %LAB_ENV% -DeployDir "%DEPLOY_DIR%"' + simulate
                     }
                 }
             }
@@ -54,7 +54,7 @@ pipeline {
             steps {
                 inProject {
                     withCredentials([string(credentialsId: 'autoshop-status-key', variable: 'APP_STATUS_KEY')]) {
-                        bat 'powershell -NoProfile -ExecutionPolicy Bypass -File scripts/deploy.ps1 -Action Verify -Environment %ENVIRONMENT% -DeployDir "%DEPLOY_DIR%"'
+                        bat 'powershell -NoProfile -ExecutionPolicy Bypass -File scripts/deploy.ps1 -Action Verify -Environment %LAB_ENV% -DeployDir "%DEPLOY_DIR%"'
                     }
                 }
             }

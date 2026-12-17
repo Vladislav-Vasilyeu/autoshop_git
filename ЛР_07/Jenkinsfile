@@ -10,6 +10,7 @@ pipeline {
     parameters {
         choice(name: 'ENVIRONMENT', choices: ['dev', 'test'], description: 'Окружение приложения')
     }
+    environment { LAB_ENV = "${params.ENVIRONMENT ?: 'dev'}" }
     stages {
         stage('Checkout') { steps { checkout scm; script { if (fileExists('ЛР_07/pom.xml')) { bat 'powershell -NoProfile -EncodedCommand JABFAHIAcgBvAHIAQQBjAHQAaQBvAG4AUAByAGUAZgBlAHIAZQBuAGMAZQA9ACcAUwB0AG8AcAAnADsAIABOAGUAdwAtAEkAdABlAG0AIAAtAEkAdABlAG0AVAB5AHAAZQAgAEQAaQByAGUAYwB0AG8AcgB5ACAALQBQAGEAdABoACAAJwBfAGwAYQBiAF8AYgB1AGkAbABkACcAIAAtAEYAbwByAGMAZQAgAHwAIABPAHUAdAAtAE4AdQBsAGwAOwAgAEcAZQB0AC0AQwBoAGkAbABkAEkAdABlAG0AIAAtAEwAaQB0AGUAcgBhAGwAUABhAHQAaAAgACcAGwQgBF8AMAA3ACcAIAAtAEYAbwByAGMAZQAgAHwAIABDAG8AcAB5AC0ASQB0AGUAbQAgAC0ARABlAHMAdABpAG4AYQB0AGkAbwBuACAAJwBfAGwAYQBiAF8AYgB1AGkAbABkACcAIAAtAFIAZQBjAHUAcgBzAGUAIAAtAEYAbwByAGMAZQA=' } } } }
         stage('Build') { steps { inProject { bat 'mvn -B clean compile' } } }
@@ -23,7 +24,7 @@ pipeline {
             steps {
                 inProject {
                     withCredentials([string(credentialsId: 'autoshop-status-key', variable: 'APP_STATUS_KEY')]) {
-                        bat 'java -Dapp.config=config/%ENVIRONMENT%.properties -jar target/application.jar'
+                        bat 'java -Dapp.config=config/%LAB_ENV%.properties -jar target/application.jar'
                     }
                 }
             }

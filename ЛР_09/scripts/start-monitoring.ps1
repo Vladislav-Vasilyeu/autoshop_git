@@ -23,6 +23,18 @@ foreach ($file in @($java,$prometheus,$grafana,$jar)) {
     if (-not (Test-Path -LiteralPath $file)) { throw "File not found: $file" }
 }
 New-Item -ItemType Directory -Path $state,(Join-Path $state 'provisioning\dashboards'),(Join-Path $state 'provisioning\datasources'),(Join-Path $state 'grafana-data'),(Join-Path $state 'grafana-logs'),(Join-Path $state 'grafana-plugins') -Force | Out-Null
+$bundledProm = Join-Path $GrafanaHome 'data\plugins\prometheus'
+$isolatedProm = Join-Path $state 'grafana-plugins\prometheus'
+if ((Test-Path -LiteralPath $bundledProm) -and -not (Test-Path -LiteralPath $isolatedProm)) {
+    Copy-Item -LiteralPath $bundledProm -Destination (Join-Path $state 'grafana-plugins') -Recurse
+}
+if (-not (Test-Path -LiteralPath (Join-Path $isolatedProm 'plugin.json'))) {
+    Push-Location -LiteralPath $GrafanaHome
+    try {
+        & $grafana cli --pluginsDir (Join-Path $state 'grafana-plugins') plugins install prometheus 13.3.2
+        if ($LASTEXITCODE -ne 0) { throw 'Cannot install the Prometheus datasource plugin' }
+    } finally { Pop-Location }
+}
 $dashboards = Join-Path $projectDir 'monitoring\grafana\dashboards'
 $provider = Get-Content -LiteralPath (Join-Path $projectDir 'monitoring\grafana\provisioning\dashboards\autoshop.yml') -Raw
 $provider.Replace('DASHBOARD_PATH', ($dashboards.Replace('\','/'))) | Set-Content -LiteralPath (Join-Path $state 'provisioning\dashboards\autoshop.yml') -Encoding UTF8
@@ -53,12 +65,25 @@ try {
     $argsGraf = @('server', "--homepath=`"$GrafanaHome`"", "--config=`"$ini`"", "cfg:default.paths.data=`"$(Join-Path $state 'grafana-data')`"", "cfg:default.paths.logs=`"$(Join-Path $state 'grafana-logs')`"", "cfg:default.paths.plugins=`"$(Join-Path $state 'grafana-plugins')`"", "cfg:default.paths.provisioning=`"$(Join-Path $state 'provisioning')`"")
     $processes += Start-Process -FilePath $grafana -ArgumentList $argsGraf -WorkingDirectory $GrafanaHome -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $state 'grafana.out.log') -RedirectStandardError (Join-Path $state 'grafana.err.log')
     $processes | ForEach-Object { [pscustomobject]@{Id=$_.Id; StartTime=$_.StartTime.ToUniversalTime().ToString('o')} } | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $state 'processes.json') -Encoding UTF8
+    $deadline = (Get-Date).AddSeconds(30)
+    $ready = $false
+    while ((Get-Date) -lt $deadline) {
+        if (@($processes | Where-Object { $_.HasExited }).Count -gt 0) { throw 'A stand process exited; check the logs in StateDir' }
+        try {
+            $null = Invoke-WebRequest 'http://127.0.0.1:18081/metrics' -UseBasicParsing -TimeoutSec 2
+            $null = Invoke-WebRequest 'http://127.0.0.1:19090/-/ready' -UseBasicParsing -TimeoutSec 2
+            $health = Invoke-RestMethod 'http://127.0.0.1:13000/api/datasources/uid/autoshop-prometheus/health' -TimeoutSec 2
+            if ($health.status -eq 'OK') { $ready=$true; break }
+        } catch { Start-Sleep -Seconds 1 }
+    }
+    if (-not $ready) { throw 'Stand readiness failed; check application, Prometheus and Grafana logs' }
     Write-Output "Stand started; manifest: $state\processes.json"
     Write-Output 'Metrics: http://127.0.0.1:18081/metrics'
     Write-Output 'Prometheus: http://127.0.0.1:19090'
     Write-Output 'Grafana: http://127.0.0.1:13000'
 } catch {
     foreach ($process in $processes) { if (-not $process.HasExited) { Stop-Process -Id $process.Id } }
+    if (Test-Path -LiteralPath (Join-Path $state 'processes.json')) { Remove-Item -LiteralPath (Join-Path $state 'processes.json') }
     throw
 } finally {
     $env:GF_SECURITY_ADMIN_PASSWORD = $oldAdmin
