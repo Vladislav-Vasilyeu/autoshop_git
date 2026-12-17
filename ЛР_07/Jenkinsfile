@@ -1,5 +1,5 @@
 def inProject(Closure action) {
-    dir(fileExists('pom.xml') && !fileExists('ЛР_07/pom.xml') ? '.' : 'ЛР_07') { action() }
+    dir(fileExists('ЛР_07/pom.xml') ? '_lab_build' : '.') { action() }
 }
 
 pipeline {
@@ -11,7 +11,7 @@ pipeline {
         choice(name: 'ENVIRONMENT', choices: ['dev', 'test'], description: 'Окружение приложения')
     }
     stages {
-        stage('Checkout') { steps { checkout scm } }
+        stage('Checkout') { steps { checkout scm; script { if (fileExists('ЛР_07/pom.xml')) { bat 'powershell -NoProfile -EncodedCommand JABFAHIAcgBvAHIAQQBjAHQAaQBvAG4AUAByAGUAZgBlAHIAZQBuAGMAZQA9ACcAUwB0AG8AcAAnADsAIABOAGUAdwAtAEkAdABlAG0AIAAtAEkAdABlAG0AVAB5AHAAZQAgAEQAaQByAGUAYwB0AG8AcgB5ACAALQBQAGEAdABoACAAJwBfAGwAYQBiAF8AYgB1AGkAbABkACcAIAAtAEYAbwByAGMAZQAgAHwAIABPAHUAdAAtAE4AdQBsAGwAOwAgAEcAZQB0AC0AQwBoAGkAbABkAEkAdABlAG0AIAAtAEwAaQB0AGUAcgBhAGwAUABhAHQAaAAgACcAGwQgBF8AMAA3ACcAIAAtAEYAbwByAGMAZQAgAHwAIABDAG8AcAB5AC0ASQB0AGUAbQAgAC0ARABlAHMAdABpAG4AYQB0AGkAbwBuACAAJwBfAGwAYQBiAF8AYgB1AGkAbABkACcAIAAtAFIAZQBjAHUAcgBzAGUAIAAtAEYAbwByAGMAZQA=' } } } }
         stage('Build') { steps { inProject { bat 'mvn -B clean compile' } } }
         stage('Static Analysis') { steps { inProject { bat 'mvn -B checkstyle:check' } } }
         stage('Test') { steps { inProject { bat 'mvn -B test' } } }
